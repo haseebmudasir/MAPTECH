@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --color-charcoal: #202629;
+  --color-charcoal-2: #2a3135;
+  --color-ink: #161a1c;
+  --color-paper: #f5f4f0;
+  --color-paper-2: #ecebe6;
+  --color-silver: #b8bec0;
+  --color-grey: #737b7e;
+  --color-bronze: #c58b45;
+  --color-bronze-dark: #a8722f;
+  --color-line: rgb(32 38 41 / 0.12);
+  --color-line-light: rgb(245 244 240 / 0.16);
+  --color-error: #b3412e;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale (fluid) */
+  --text-display: clamp(3rem, 1.6rem + 6.2vw, 7.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.045em;
+  --text-h1: clamp(2.4rem, 1.5rem + 3.6vw, 4.75rem);
+  --text-h1--line-height: 1;
+  --text-h1--letter-spacing: -0.035em;
+  --text-h2: clamp(1.9rem, 1.35rem + 2.2vw, 3.25rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+  --text-h3: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.015em;
+  --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-lead--line-height: 1.55;
+  --text-eyebrow: 0.72rem;
+  --text-eyebrow--line-height: 1;
+  --text-eyebrow--letter-spacing: 0.2em;
+
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  body {
+    @apply bg-paper text-charcoal font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-bronze);
+    color: var(--color-paper);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  .eyebrow {
+    @apply text-sm font-medium;
+  }
+  /* Thin architectural rule with a short bronze lead-in */
+  .rule-lead {
+    position: relative;
+    height: 1px;
+    background: var(--color-line);
+  }
+  .rule-lead::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 1px;
+    width: 3rem;
+    background: var(--color-bronze);
+  }
+  .field {
+    @apply w-full border-0 border-b border-charcoal/25 bg-transparent px-0 py-3 text-base text-charcoal transition-colors placeholder:text-grey/70 focus:border-charcoal focus:outline-none focus-visible:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-error;
+  }
+  select.field {
+    @apply cursor-pointer appearance-none bg-[length:12px] bg-[right_0.25rem_center] bg-no-repeat pr-8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23202629' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+.animate-scroll-cue {
+  animation: scroll-cue 2.2s var(--ease-arch) infinite;
+}
